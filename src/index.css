@@ -1,0 +1,152 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0e11;
+  --card: #14171c;
+  --line: #232830;
+  --text: #eaecef;
+  --muted: #848e9c;
+  --gold: #f0b90b;
+  --green: #0ecb81;
+  --red: #f6465d;
+  font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 70% 40% at 50% -10%, #f0b90b22, transparent),
+    linear-gradient(#ffffff06 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+  background-size: auto, 44px 44px, 44px 44px;
+  background-attachment: fixed;
+}
+body { margin: 0; min-height: 100vh; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; font-variant-numeric: tabular-nums; }
+p { margin: 8px 0; }
+.muted, small { color: var(--muted); }
+.up { color: var(--green); }
+.down { color: var(--red); }
+
+/* Qotib turadigan tepa panel */
+.topbar { position: sticky; top: 0; z-index: 20; background: #0b0e11cc; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.topbar-inner { max-width: 760px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.2px; padding: 10px 0; }
+nav { display: flex; gap: 2px; }
+.tab { background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--muted); padding: 16px 12px 14px; font-weight: 600; font-size: 0.92rem; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* Natija kartasi */
+.hero { margin: 8px 0 20px; padding: 24px; background: linear-gradient(160deg, #1b1f26, var(--card)); border: 1px solid var(--line); border-radius: 16px; }
+.hero small { text-transform: uppercase; letter-spacing: 1.2px; font-size: 0.72rem; }
+.total { font-size: 3.2rem; font-weight: 800; margin: 4px 0; line-height: 1.1; }
+
+/* Forma */
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 24px; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+input, select, button { font: inherit; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: inherit; min-width: 0; transition: border-color .15s, background .15s, transform .1s; }
+input:focus, select:focus { outline: none; border-color: var(--gold); }
+button { cursor: pointer; }
+button:active { transform: scale(0.98); }
+form button { grid-column: 1 / -1; background: var(--green); color: #04130c; font-weight: 700; border: 0; padding: 13px; }
+form button:hover { background: #2fe09a; }
+.ghost { background: transparent; color: var(--text); padding: 8px 12px; font-size: 0.88rem; }
+.ghost:hover { border-color: var(--gold); }
+form .ghost { grid-column: 1 / -1; }
+
+/* Savdolar ro'yxati */
+ul { list-style: none; padding: 0; margin: 0; }
+li { display: flex; align-items: center; gap: 10px; padding: 14px 16px; margin-bottom: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; transition: border-color .15s; }
+li:hover { border-color: #323944; }
+li div { flex: 1; min-width: 0; }
+li > span { font-weight: 700; font-size: 1.05rem; }
+small { display: block; overflow-wrap: anywhere; margin-top: 2px; }
+.tools { display: flex; gap: 10px; margin-top: 24px; }
+.tools button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Grafik va statistika */
+.chart { margin: 0 0 16px; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.chart h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.2px; margin: 0 0 12px; color: var(--muted); font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.stats div { padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.stats b { font-size: 1.2rem; }
+.tv-widget { min-height: 600px; border-radius: 16px; overflow: hidden; }
+
+/* Telefon */
+@media (max-width: 560px) {
+  .total { font-size: 2.5rem; }
+  .hero { padding: 18px; }
+  .brand span { display: none; }
+  .topbar-inner { flex-wrap: nowrap; padding: 0 8px; }
+  nav { width: 100%; justify-content: space-between; }
+  .tab { padding: 14px 6px 12px; font-size: 0.82rem; }
+  form { grid-template-columns: 1fr; }
+  li { flex-wrap: wrap; }
+  li div { flex: 1 1 100%; }
+  li > span { margin-right: auto; }
+  .tools { flex-wrap: wrap; }
+}
+
+/* ===== Premium uslub ===== */
+:root { font-family: "Inter", -apple-system, "Segoe UI", sans-serif; }
+body { -webkit-font-smoothing: antialiased; }
+
+/* Menyu: tabletka */
+.tab { border-bottom: 0; border-radius: 999px; padding: 8px 16px; margin: 10px 0; }
+.tab.active { background: #f0b90b1f; color: var(--gold); }
+.brand span { background: linear-gradient(90deg, #fff, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Natija kartasi */
+.hero { display: flex; align-items: center; gap: 20px; position: relative; overflow: hidden; padding: 28px; border-radius: 20px; border: 1px solid #2c3340; background: radial-gradient(circle at 0% 0%, #f0b90b14, transparent 55%), linear-gradient(160deg, #1d222b, #12151a); box-shadow: 0 20px 50px -20px #000; }
+.hero-text { flex: 1; min-width: 0; }
+.total { font-size: 3.6rem; font-weight: 800; letter-spacing: -2px; }
+.total.up { text-shadow: 0 0 40px #0ecb8155; }
+.total.down { text-shadow: 0 0 40px #f6465d55; }
+.spark { width: 42%; height: 90px; }
+
+/* Kartalar */
+form, .chart, .stats div, li { box-shadow: 0 10px 30px -18px #000; }
+form, .chart { border-radius: 20px; border-color: #2c3340; }
+.stats div { border-radius: 14px; }
+.stats small { text-transform: uppercase; letter-spacing: 1px; font-size: 0.68rem; }
+
+/* Tugmalar */
+form button:not(.ghost) { background: linear-gradient(135deg, #12d98c, #0ba66c); box-shadow: 0 8px 20px -8px #0ecb81aa; }
+form button:not(.ghost):hover { filter: brightness(1.1); }
+.ghost { border-radius: 8px; color: var(--muted); }
+.ghost:hover { color: var(--text); }
+
+/* Savdolar */
+li.trade { border-left: 3px solid var(--line); }
+li.trade.win { border-left-color: var(--green); }
+li.trade.loss { border-left-color: var(--red); }
+li.trade b { font-size: 1.02rem; margin-right: 8px; }
+.badge { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.8px; padding: 3px 7px; border-radius: 6px; vertical-align: middle; }
+.badge.buy { background: #0ecb8122; color: var(--green); }
+.badge.sell { background: #f6465d22; color: var(--red); }
+.empty { text-align: center; padding: 32px 0; color: var(--muted); }
+
+/* TradingView vidjeti: oq fonni qorong'i qilish */
+.tv-widget { border: 1px solid #2c3340; border-radius: 20px; background: #fff; }
+.tv-widget iframe { filter: invert(1) hue-rotate(180deg); }
+
+@media (max-width: 560px) {
+  .hero { flex-direction: column; align-items: stretch; padding: 20px; }
+  .spark { width: 100%; height: 70px; }
+  .total { font-size: 2.8rem; }
+  .tab { padding: 8px 10px; }
+}
+
+/* Jonli fon */
+.market-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.7; }
+main { position: relative; z-index: 1; }
+form, .chart, .stats div, li { background-color: #14171ce6; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+/* Kalkulyator */
+.card { margin-bottom: 16px; padding: 20px; background: #14171ce6; border: 1px solid #2c3340; border-radius: 20px; box-shadow: 0 10px 30px -18px #000; backdrop-filter: blur(6px); }
+.card h2 { font-size: 1rem; margin: 0 0 4px; }
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.calc-grid label { display: block; }
+.calc-grid input { width: 100%; box-sizing: border-box; margin-top: 4px; }
+.result { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.result div { padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+.result b { display: block; font-size: 1.15rem; margin-top: 2px; }
+.warn { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #f0b90b1a; color: var(--gold); font-size: 0.9rem; }
+@media (max-width: 560px) { .calc-grid { grid-template-columns: 1fr; } }
