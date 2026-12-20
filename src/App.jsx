@@ -1,67 +1,42 @@
-import { useState } from "react";
-import useTrades from "./hooks/useTrades";
-import Header from "./components/Header";
+import { useEffect, useState } from "react";
+import { supabase } from "./supabase";
 import MarketBackground from "./components/MarketBackground";
-import Summary from "./components/Summary";
-import Stats from "./components/Stats";
-import EquityChart from "./components/EquityChart";
-import TradeForm from "./components/TradeForm";
-import TradeList from "./components/TradeList";
-import DataTools from "./components/DataTools";
-import Calculator from "./components/Calculator";
-import CalendarPage from "./components/CalendarPage";
-import NewsPage from "./components/NewsPage";
+import Splash from "./components/Splash";
+import AuthPage from "./components/AuthPage";
+import MainApp from "./MainApp";
 
 export default function App() {
-  const { trades, add, update, remove, replaceAll } = useTrades();
-  const [editing, setEditing] = useState(null);
-  const [tab, setTab] = useState("home");
+  const [session, setSession] = useState(null);
+  const [ready, setReady] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [splash, setSplash] = useState(true);
 
-  const handleSubmit = (data) => {
-    if (editing) update(editing.id, data);
-    else add(data);
-    setEditing(null);
-  };
-
-  const handleEdit = (trade) => {
-    setEditing(trade);
-    setTab("home");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const handleRemove = (id) => {
-    if (window.confirm("Savdo o'chirilsinmi?")) remove(id);
-  };
-
-  const showSummary = tab === "home" || tab === "analysis";
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+      setReady(true);
+    });
+    const { data } = supabase.auth.onAuthStateChange((_event, s) => {
+      setSession(s);
+      if (s) setAuthOpen(false);
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
 
   return (
     <>
+      {splash && <Splash onDone={() => setSplash(false)} />}
       <MarketBackground />
-      <Header active={tab} onChange={setTab} />
-      <main>
-        {showSummary && <Summary trades={trades} />}
-
-        {tab === "home" && (
-          <>
-            <TradeForm editing={editing} onSubmit={handleSubmit} onCancel={() => setEditing(null)} />
-            <TradeList trades={trades} onEdit={handleEdit} onRemove={handleRemove} />
-            <DataTools trades={trades} onImport={replaceAll} />
-          </>
-        )}
-
-        {tab === "analysis" && (
-          <>
-            <EquityChart trades={trades} />
-            <Stats trades={trades} />
-            {trades.length < 2 && <p className="muted">Grafik uchun kamida 2 ta savdo kerak.</p>}
-          </>
-        )}
-
-        {tab === "calc" && <Calculator />}
-        {tab === "calendar" && <CalendarPage />}
-        {tab === "news" && <NewsPage />}
-      </main>
+      {ready &&
+        (authOpen && !session ? (
+          <AuthPage onBack={() => setAuthOpen(false)} />
+        ) : (
+          <MainApp
+            user={session ? session.user : null}
+            onLogin={() => setAuthOpen(true)}
+            onLogout={() => supabase.auth.signOut()}
+          />
+        ))}
     </>
   );
 }
